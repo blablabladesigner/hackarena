@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Статические файлы (css/js/картинки) отдаём напрямую, без rewrite в public/
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Остальное — в public/index.php (Laravel)
+RewriteRule ^(.*)$ public/index.php [L]
